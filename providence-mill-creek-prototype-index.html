@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Providence Mill Creek Walk-In Care | Providence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --prov-navy: #1a3a5c;
+    --prov-blue: #005587;
+    --prov-teal: #00788a;
+    --prov-green: #4a9562;
+    --prov-light-blue: #e8f4f8;
+    --prov-light-gray: #f5f5f5;
+    --prov-mid-gray: #767676;
+    --prov-border: #d9d9d9;
+    --prov-text: #333333;
+    --prov-white: #ffffff;
+    --prov-yellow: #ffb81c;
+    --google-blue: #4285F4;
+    --google-red: #EA4335;
+    --google-yellow: #FBBC04;
+    --google-green: #34A853;
+    --yelp-red: #d32323;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--prov-text);
+    background: var(--prov-white);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* ── NAV ── */
+  .top-bar {
+    background: var(--prov-navy);
+    color: white;
+    font-size: 13px;
+    padding: 6px 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+  }
+  .top-bar a { color: white; text-decoration: none; }
+  .top-bar a:hover { text-decoration: underline; }
+
+  .main-nav {
+    background: var(--prov-blue);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    height: 64px;
+    gap: 32px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-family: 'Source Serif 4', serif;
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-logo .logo-icon {
+    width: 36px; height: 36px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo .logo-icon svg { width: 22px; height: 22px; }
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+  .nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.15); }
+  .nav-cta {
+    background: white !important;
+    color: var(--prov-blue) !important;
+    border-radius: 4px;
+    padding: 8px 16px !important;
+  }
+  .nav-cta:hover { background: #f0f0f0 !important; }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    background: var(--prov-light-gray);
+    padding: 10px 24px;
+    font-size: 13px;
+    color: var(--prov-mid-gray);
+    border-bottom: 1px solid var(--prov-border);
+  }
+  .breadcrumb a { color: var(--prov-blue); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  /* ── HERO BANNER ── */
+  .hero-banner {
+    background: linear-gradient(135deg, var(--prov-navy) 0%, var(--prov-blue) 60%, var(--prov-teal) 100%);
+    color: white;
+    padding: 28px 24px;
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .hero-main { flex: 1; }
+  .hero-main h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .hero-rating-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .stars-inline { color: var(--prov-yellow); letter-spacing: 1px; font-size: 16px; }
+  .rating-count { opacity: 0.85; }
+  .hero-hours {
+    font-size: 15px;
+    opacity: 0.9;
+    margin-bottom: 6px;
+  }
+  .hero-phone {
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+  }
+  .hero-phone:hover { text-decoration: underline; }
+  .hero-address {
+    font-size: 14px;
+    opacity: 0.85;
+    margin-top: 4px;
+  }
+  .hero-image {
+    width: 220px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .hero-image img { width: 100%; height: 140px; object-fit: cover; display: block; }
+  .hero-image-placeholder {
+    width: 100%; height: 140px;
+    background: linear-gradient(135deg, #2a5a8c, #00788a);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+  }
+
+  /* ── ACTIONS ── */
+  .actions-bar {
+    background: white;
+    border-bottom: 1px solid var(--prov-border);
+    padding: 16px 24px;
+  }
+  .actions-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn-primary {
+    background: var(--prov-blue);
+    color: white;
+    padding: 11px 22px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--prov-navy); }
+  .btn-secondary {
+    background: white;
+    color: var(--prov-blue);
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--prov-blue);
+    display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--prov-light-blue); }
+
+  .wait-info {
+    font-size: 13px;
+    color: var(--prov-mid-gray);
+    max-width: 340px;
+    line-height: 1.4;
+  }
+
+  /* ── MAIN CONTENT LAYOUT ── */
+  .content-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 48px;
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--prov-border);
+    margin: 0;
+  }
+
+  /* ── THIRD PARTY RATINGS SECTION (NEW) ── */
+  .ratings-section {
+    padding: 32px 0 28px;
+    border-bottom: 1px solid var(--prov-border);
+  }
+  .ratings-section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .ratings-section-header h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--prov-navy);
+  }
+  .from-web-badge {
+    background: var(--prov-light-gray);
+    border: 1px solid var(--prov-border);
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--prov-mid-gray);
+    padding: 3px 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ratings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* Rating Card */
+  .rating-card {
+    border: 1px solid var(--prov-border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    background: white;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    transition: box-shadow 0.2s;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+  }
+  .rating-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    border-color: #bbb;
+  }
+  .rating-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    border-radius: 10px 0 0 10px;
+  }
+  .rating-card.google::before { background: var(--google-blue); }
+  .rating-card.yelp::before { background: var(--yelp-red); }
+
+  .rating-logo-wrap {
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    background: white;
+  }
+  .rating-logo-wrap.google { border: 1px solid #e0e0e0; }
+  .rating-logo-wrap.yelp { border: 1px solid #fbd5d5; }
+
+  .google-g {
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--google-blue) 0%, var(--google-red) 40%, var(--google-yellow) 70%, var(--google-green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: 'Source Serif 4', serif;
+  }
+  .yelp-logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--yelp-red);
+    font-family: 'Source Serif 4', serif;
+    letter-spacing: -1px;
+  }
+
+  .rating-details { flex: 1; }
+  .rating-platform-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--prov-mid-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .rating-score-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .rating-score-big {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--prov-navy);
+    font-family: 'Source Serif 4', serif;
+  }
+  .rating-score-big.yelp-score { color: var(--yelp-red); }
+  .rating-score-big.google-score { color: var(--google-blue); }
+  .rating-score-outof {
+    font-size: 14px;
+    color: var(--prov-mid-gray);
+    font-weight: 400;
+  }
+  .stars-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .stars-display { display: flex; gap: 2px; }
+  .star-filled, .star-half, .star-empty {
+    width: 16px; height: 16px;
+    display: inline-block;
+  }
+
+  /* Google star SVGs */
+  .google .star-filled svg path { fill: var(--google-yellow); }
+  .google .star-half svg path:first-child { fill: var(--google-yellow); }
+  .google .star-half svg path:last-child { fill: #e0e0e0; }
+  .google .star-empty svg path { fill: #e0e0e0; }
+
+  /* Yelp star SVGs */
+  .yelp .star-filled svg path { fill: var(--yelp-red); }
+  .yelp .star-half svg path:first-child { fill: var(--yelp-red); }
+  .yelp .star-half svg path:last-child { fill: #e8c4c4; }
+  .yelp .star-empty svg path { fill: #e8c4c4; }
+
+  .review-count {
+    font-size: 13px;
+    color: var(--prov-mid-gray);
+  }
+  .rating-card-link {
+    font-size: 12px;
+    color: var(--prov-blue);
+    font-weight: 600;
+    margin-top: 6px;
+    display: inline-block;
+    text-decoration: none;
+  }
+  .rating-card-link:hover { text-decoration: underline; }
+
+  .ratings-disclaimer {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--prov-mid-gray);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ratings-disclaimer svg { flex-shrink: 0; }
+
+  /* ── OUR APPROACH ── */
+  .approach-section {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--prov-border);
+  }
+  .approach-section h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 22px;
+    color: var(--prov-navy);
+    margin-bottom: 12px;
+  }
+  .approach-section p {
+    font-size: 15px;
+    color: var(--prov-text);
+    line-height: 1.65;
+    max-width: 680px;
+  }
+  .approach-section p + p { margin-top: 10px; }
+
+  /* ── SERVICES ── */
+  .services-section {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--prov-border);
+  }
+  .services-section h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 22px;
+    color: var(--prov-navy);
+    margin-bottom: 18px;
+  }
+  .services-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .services-cols h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--prov-navy);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 13px;
+  }
+  .services-cols ul {
+    list-style: none;
+    padding: 0;
+  }
+  .services-cols ul li {
+    padding: 5px 0 5px 18px;
+    font-size: 15px;
+    border-bottom: 1px solid var(--prov-border);
+    position: relative;
+    color: var(--prov-text);
+  }
+  .services-cols ul li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--prov-teal);
+  }
+
+  /* ── INSURANCE ── */
+  .insurance-section {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--prov-border);
+  }
+  .insurance-section h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 22px;
+    color: var(--prov-navy);
+    margin-bottom: 8px;
+  }
+  .insurance-disclaimer {
+    font-size: 13px;
+    color: var(--prov-mid-gray);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .insurance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px 16px;
+  }
+  .insurance-grid span {
+    font-size: 14px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--prov-border);
+    color: var(--prov-text);
+  }
+  .show-more-btn {
+    margin-top: 14px;
+    background: none;
+    border: 1px solid var(--prov-blue);
+    color: var(--prov-blue);
+    font-size: 14px;
+    padding: 8px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: inherit;
+  }
+  .show-more-btn:hover { background: var(--prov-light-blue); }
+
+  /* ── MAP ── */
+  .map-section {
+    padding: 28px 0;
+  }
+  .map-section h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 22px;
+    color: var(--prov-navy);
+    margin-bottom: 16px;
+  }
+  .map-placeholder {
+    width: 100%;
+    height: 220px;
+    background: linear-gradient(135deg, #e8f0f7 0%, #d0e4ef 100%);
+    border-radius: 8px;
+    border: 1px solid var(--prov-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--prov-mid-gray);
+    font-size: 14px;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .map-address-row {
+    font-size: 15px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .map-rating-line {
+    font-size: 14px;
+    color: var(--prov-mid-gray);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .map-links {
+    display: flex;
+    gap: 14px;
+  }
+  .map-links a {
+    color: var(--prov-blue);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .map-links a:hover { text-decoration: underline; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--prov-navy);
+    color: rgba(255,255,255,0.85);
+    padding: 36px 24px 24px;
+  }
+  .footer-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .footer-mission {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding-bottom: 24px;
+  }
+  .footer-mission strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; margin-bottom: 4px; }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .footer-col h4 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.6;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .footer-col a {
+    display: block;
+    color: rgba(255,255,255,0.8);
+    font-size: 13px;
+    text-decoration: none;
+    padding: 3px 0;
+  }
+  .footer-col a:hover { color: white; }
+  .footer-bottom {
+    font-size: 12px;
+    opacity: 0.5;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ── PROTOTYPE LABEL ── */
+  .prototype-banner {
+    background: #fff3cd;
+    border-bottom: 2px solid #f0ad4e;
+    padding: 10px 24px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #7a4f00;
+    letter-spacing: 0.03em;
+  }
+
+  @media (max-width: 640px) {
+    .ratings-grid { grid-template-columns: 1fr; }
+    .services-cols { grid-template-columns: 1fr; }
+    .insurance-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-inner { flex-direction: column; }
+    .hero-image { width: 100%; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Prototype Label -->
+<div class="prototype-banner">🔬 UXR PROTOTYPE — Design Test: Third-Party Ratings Feature</div>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <a href="#">English</a>
+  <a href="#">Español</a>
+  <a href="#">MyChart</a>
+  <a href="#">Bill Pay</a>
+  <a href="#">Careers</a>
+</div>
+
+<!-- Main Nav -->
+<nav class="main-nav">
+  <a class="nav-logo" href="#">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" fill="#005587"/>
+      </svg>
+    </div>
+    Providence
+  </a>
+  <div class="nav-links">
+    <a href="#">Find a Doctor</a>
+    <a href="#">Locations</a>
+    <a href="#">Services</a>
+    <a href="#">Get Care</a>
+    <a href="#">Billing Support</a>
+    <a href="#" class="nav-cta">Pay My Bill</a>
+  </div>
+</nav>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="#">Home</a> / … / <a href="#">Locations</a> / Providence Mill Creek Walk-In Care
+</div>
+
+<!-- Hero Banner -->
+<div class="hero-banner">
+  <div class="hero-inner">
+    <div class="hero-main">
+      <h1>Providence Mill Creek Walk-In Care</h1>
+      <div class="hero-rating-line">
+        <span class="stars-inline">★★★★★</span>
+        <span>4.8</span>
+        <span class="rating-count">| 2,993 Ratings</span>
+      </div>
+      <div class="hero-hours">⏰ 8 a.m. – 7:45 p.m., 7 days a week</div>
+      <a class="hero-phone" href="tel:425-316-5150">📞 425-316-5150</a>
+      <div class="hero-address">12800 Bothell-Everett Hwy, Suite 110, Everett, WA 98208</div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-image-placeholder">📷 Clinic Photo</div>
+    </div>
+  </div>
+</div>
+
+<!-- Actions Bar -->
+<div class="actions-bar">
+  <div class="actions-inner">
+    <a href="#" class="btn-primary">Reserve My Spot In Line</a>
+    <a href="#" class="btn-secondary">Request a Virtual Visit</a>
+    <div class="wait-info">
+      Wait where <em>you</em> want — this holds an estimated place in line, not a formal appointment. Your position may shift based on patient severity.
+    </div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="content-wrap">
+
+  <!-- Contact Details summary (inline) -->
+  <div style="padding: 20px 0; border-bottom: 1px solid var(--prov-border); display: flex; gap: 32px; flex-wrap: wrap; font-size: 15px;">
+    <span>📞 <a href="tel:425-316-5150" style="color:var(--prov-blue); font-weight:600;">425-316-5150</a></span>
+    <span style="color:var(--prov-mid-gray);">Fax: 425-259-8600</span>
+    <span>📍 <a href="https://maps.google.com" target="_blank" style="color:var(--prov-blue);">12800 Bothell-Everett Hwy, Suite 110, Everett, WA 98208</a></span>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       NEW: THIRD-PARTY RATINGS SECTION
+  ════════════════════════════════════════ -->
+  <div class="ratings-section">
+    <div class="ratings-section-header">
+      <h2>Ratings &amp; Reviews</h2>
+      <span class="from-web-badge">From the Web</span>
+    </div>
+
+    <div class="ratings-grid">
+
+      <!-- Google Card -->
+      <a class="rating-card google" href="https://maps.google.com" target="_blank" rel="noopener">
+        <div class="rating-logo-wrap google">
+          <span class="google-g">G</span>
+        </div>
+        <div class="rating-details">
+          <div class="rating-platform-name">Google Reviews</div>
+          <div class="rating-score-row">
+            <span class="rating-score-big google-score">4.2</span>
+            <span class="rating-score-outof">/ 5</span>
+          </div>
+          <div class="stars-row">
+            <!-- 4.2 stars -->
+            <div class="stars-display">
+              <!-- Star 1: full -->
+              <span class="star-filled"><svg viewBox="0 0 16 16"><path d="M8 1l1.85 3.75L14 5.5l-3 2.92.71 4.12L8 10.4l-3.71 2.14L5 8.42 2 5.5l4.15-.75z"/></svg></span>
+              <!-- Star 2: full -->
+              <span class="star-filled"><svg viewBox="0 0 16 16"><path d="M8 1l1.85 3.75L14 5.5l-3 2.92.71 4.12L8 10.4l-3.71 2.14L5 8.42 2 5.5l4.15-.75z"/></svg></span>
+              <!-- Star 3: full -->
+              <span class="star-filled"><svg viewBox="0 0 16 16"><path d="M8 1l1.85 3.75L14 5.5l-3 2.92.71 4.12L8 10.4l-3.71 2.14L5 8.42 2 5.5l4.15-.75z"/></svg></span>
+              <!-- Star 4: full -->
+              <span class="star-filled"><svg viewBox="0 0 16 16"><path d="M8 1l1.85 3.75L14 5.5l-3 2.92.71 4.12L8 10.4l-3.71 2.14L5 8.42 2 5.5l4.15-.75z"/></svg></span>
+              <!-- Star 5: partial 0.2 → show as empty -->
+              <span class="star-empty"><svg viewBox="0 0 16 16"><path d="M8 1l1.85 3.75L14 5.5l-3 2.92.71 4.12L8 10.4l-3.71 2.14L5 8.42 2 5.5l4.15-.75z"/></svg></span>
+            </div>
+            <span class="review-count">1,847 reviews</span>
+          </div>
+          <span class="rating-card-link">See reviews on Google →</span>
+        </div>
+      </a>
+
+      <!-- Yelp Card -->
+      <a class="rating-card yelp" href="https://yelp.com" target="_blank" rel="noopener">
+        <div class="rating-logo-wrap yelp">
+          <span class="yelp-logo-text">y!</span>
+        </div>
+        <div class="rating-details">
+          <div class="rating-platform-name">Yelp</div>
+          <div class="rating-score-row">
+            <span class="rating-score-big yelp-score">3.5</span>
+            <span class="rating-score-outof">/ 5</span>
+          </div>
+          <div class="stars-row">
+            <!-- 3.5 stars -->
+            <div class="stars-display">
+              <span class="star-filled"><svg viewBox="0 0 16 16"><path d="M8 1l1.85 3.75L14 5.5l-3 2.92.71 4.12L8 10.4l-3.71 2.14L5 8.42 2 5.5l4.15-.75z"/></svg></span>
+              <span class="star-filled"><svg viewBox="0 0 16 16"><path d="M8 1l1.85 3.75L14 5.5l-3 2.92.71 4.12L8 10.4l-3.71 2.14L5 8.42 2 5.5l4.15-.75z"/></svg></span>
+              <span class="star-filled"><svg viewBox="0 0 16 16"><path d="M8 1l1.85 3.75L14 5.5l-3 2.92.71 4.12L8 10.4l-3.71 2.14L5 8.42 2 5.5l4.15-.75z"/></svg></span>
+              <!-- half star -->
+              <span class="star-half">
+                <svg viewBox="0 0 16 16">
+                  <defs>
+                    <clipPath id="halfYelp"><rect x="0" y="0" width="8" height="16"/></clipPath>
+                  </defs>
+                  <path d="M8 1l1.85 3.75L14 5.5l-3 2.92.71 4.12L8 10.4l-3.71 2.14L5 8.42 2 5.5l4.15-.75z" fill="#e8c4c4"/>
+                  <path d="M8 1l1.85 3.75L14 5.5l-3 2.92.71 4.12L8 10.4l-3.71 2.14L5 8.42 2 5.5l4.15-.75z" fill="#d32323" clip-path="url(#halfYelp)"/>
+                </svg>
+              </span>
+              <span class="star-empty"><svg viewBox="0 0 16 16"><path d="M8 1l1.85 3.75L14 5.5l-3 2.92.71 4.12L8 10.4l-3.71 2.14L5 8.42 2 5.5l4.15-.75z"/></svg></span>
+            </div>
+            <span class="review-count">312 reviews</span>
+          </div>
+          <span class="rating-card-link">See reviews on Yelp →</span>
+        </div>
+      </a>
+
+    </div>
+
+    <p class="ratings-disclaimer">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#767676"/><path d="M7 6v4M7 4.5v.5" stroke="#767676" stroke-width="1.2" stroke-linecap="round"/></svg>
+      Ratings sourced from Google and Yelp. These reflect publicly posted patient reviews and are independent of Providence's own satisfaction surveys.
+    </p>
+  </div>
+  <!-- ════ END RATINGS SECTION ════ -->
+
+  <!-- Our Approach -->
+  <div class="approach-section">
+    <h2>Our Approach</h2>
+    <p>When you need care urgently, but don't need an emergency room, visit the Walk-in Clinic at the Mill Creek Clinic. We're able to handle most urgent health care needs in less time and for less money than a traditional emergency room.</p>
+    <p>We're open late, too. No appointment necessary. Patients checking in after 7:30 p.m. may be offered alternate care options.</p>
+  </div>
+
+  <!-- Our Services -->
+  <div class="services-section">
+    <h2>Our Services</h2>
+    <div class="services-cols">
+      <div>
+        <h3>Conditions We Treat</h3>
+        <ul>
+          <li>Colds and flu</li>
+          <li>COVID-19 symptoms</li>
+          <li>Ear infections</li>
+          <li>Fever</li>
+          <li>Migraines</li>
+          <li>Sore throats</li>
+          <li>Minor injuries (lacerations, minor burns, sprains, simple fractures)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Other Services</h3>
+        <ul>
+          <li>COVID-19 test (symptomatic only)</li>
+          <li>Onsite X-ray</li>
+          <li>Tuberculosis (TB) test</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insurance -->
+  <div class="insurance-section">
+    <h2>Insurance Accepted</h2>
+    <p class="insurance-disclaimer">This information provides an overview of accepted insurance plan types for new patients. Coverage may vary by specific plan. Please verify with your insurance provider before visiting us for care.</p>
+    <div class="insurance-grid">
+      <span>Aetna</span>
+      <span>Aetna Medicare Advantage PPO</span>
+      <span>Aetna PPO</span>
+      <span>Carelon PPO</span>
+      <span>Cigna Medicare Advantage</span>
+      <span>Cigna PPO</span>
+      <span>Coordinated Care Medicaid</span>
+      <span>First Choice PPO</span>
+      <span>Humana</span>
+      <span>Humana HMO</span>
+      <span>Kaiser</span>
+      <span>Molina Medicaid</span>
+      <span>Premera</span>
+      <span>Providence Health Plan</span>
+      <span>Regence BlueShield WA</span>
+      <span>United Healthcare</span>
+      <span>Wellcare Medicare Advantage</span>
+      <span>Wellpoint Medicaid</span>
+    </div>
+    <button class="show-more-btn">Show All Accepted Plans</button>
+  </div>
+
+  <!-- Map & Directions -->
+  <div class="map-section">
+    <h2>Map &amp; Directions</h2>
+    <div class="map-placeholder">
+      🗺️ Google Map — 12800 Bothell-Everett Hwy, Everett, WA
+    </div>
+    <div class="map-address-row">
+      <strong>Providence Mill Creek Walk-In Care</strong><br>
+      12800 Bothell-Everett Highway, Suite 110<br>
+      Everett, Washington 98208
+    </div>
+    <div class="map-rating-line">
+      <span style="color:var(--prov-yellow);">★★★★★</span>
+      4.8 | 2,993 Ratings
+    </div>
+    <div class="map-links">
+      <a href="#">Directions</a>
+      <a href="#">View larger map</a>
+      <a href="#">Get Directions</a>
+    </div>
+  </div>
+
+</div><!-- /content-wrap -->
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-mission">
+      <strong>Our Mission</strong>
+      As expressions of God's healing love, witnessed through the ministry of Jesus, we are steadfast in serving all, especially those who are poor and vulnerable.
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Across Providence</h4>
+        <a href="#">About Us</a>
+        <a href="#">Health Equity</a>
+        <a href="#">Our Doctors</a>
+        <a href="#">Our Nurses</a>
+        <a href="#">Annual Report</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#">Careers</a>
+        <a href="#">Classes and Events</a>
+        <a href="#">Online Bill Pay</a>
+        <a href="#">Get a Price Estimate</a>
+        <a href="#">Read Our Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect With Us</h4>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter / X</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>©2026 Providence. All rights reserved.</span>
+      <span>
+        <a href="#" style="color:rgba(255,255,255,0.5); text-decoration:none; margin-right:12px;">Privacy Policy</a>
+        <a href="#" style="color:rgba(255,255,255,0.5); text-decoration:none; margin-right:12px;">Terms of Use</a>
+        <a href="#" style="color:rgba(255,255,255,0.5); text-decoration:none;">Disclaimer</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
